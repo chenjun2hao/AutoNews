@@ -1,0 +1,283 @@
+sources:
+  # ===== 学术论文 =====
+  - source_id: arxiv_ai
+    source_name: arXiv AI
+    category: research
+    subcategory: papers
+    fetch_method: arxiv
+    enabled: true
+    priority: 1
+    update_interval: 3600
+    params:
+      search_query: "cat:cs.AI OR cat:cs.LG OR cat:cs.CV OR cat:cs.CL"
+      max_results: 100
+
+  - source_id: huggingface_papers
+    source_name: Hugging Face Daily Papers
+    category: research
+    subcategory: papers
+    fetch_method: huggingface
+    enabled: true
+    priority: 1
+    update_interval: 1800
+    params:
+      kind: papers
+      endpoint: "https://huggingface.co/api/daily_papers"
+      limit: 100
+
+  # Papers with Code 全站（含 API）已 302 跳转到 HF Trending Papers，此处抓取其官方跳转目标
+  - source_id: papers_with_code_trending
+    source_name: HF Trending Papers (Papers with Code)
+    category: research
+    subcategory: papers
+    fetch_method: huggingface
+    source_url: "https://paperswithcode.com/"
+    enabled: true
+    priority: 2
+    update_interval: 1800
+    params:
+      kind: trending
+      endpoint: "https://huggingface.co/papers/trending"
+      limit: 50
+
+  # ===== 开源项目 =====
+  - source_id: github_trending
+    source_name: GitHub Trending
+    category: open_source
+    subcategory: repositories
+    fetch_method: github_trending
+    source_url: "https://github.com/trending"
+    enabled: true
+    priority: 1
+    update_interval: 3600
+    params:
+      since: daily
+
+  - source_id: github_ai_search
+    source_name: GitHub AI Repositories
+    category: open_source
+    subcategory: repositories
+    fetch_method: github
+    enabled: true
+    priority: 1
+    update_interval: 3600
+    params:
+      query: "topic:llm stars:>10"
+      sort: "updated"
+      order: "desc"
+      per_page: 50
+
+  - source_id: huggingface_hub_models
+    source_name: Hugging Face Hub Trending Models
+    category: open_source
+    subcategory: models
+    fetch_method: huggingface
+    enabled: true
+    priority: 1
+    update_interval: 1800
+    params:
+      kind: models
+      sort: "trendingScore"
+      limit: 50
+
+  - source_id: huggingface_hub_spaces
+    source_name: Hugging Face Hub Trending Spaces
+    category: open_source
+    subcategory: spaces
+    fetch_method: huggingface
+    enabled: true
+    priority: 2
+    update_interval: 1800
+    params:
+      kind: spaces
+      sort: "trendingScore"
+      limit: 30
+
+  - source_id: gitlab_ai_explore
+    source_name: GitLab AI / LLM Explore
+    category: open_source
+    subcategory: repositories
+    fetch_method: gitlab
+    enabled: true
+    priority: 2
+    update_interval: 3600
+    params:
+      order_by: "last_activity_at"
+      sort: "desc"
+      per_page: 30
+      queries:
+        - topic: "artificial-intelligence"
+        - topic: "llm"
+        - topic: "machine-learning"
+
+  # ===== AI 产品 =====
+  # 未设置 PRODUCT_HUNT_TOKEN 时使用官方公开 Atom Feed；设置后自动使用 GraphQL API
+  - source_id: product_hunt_ai
+    source_name: Product Hunt AI
+    category: products
+    subcategory: launches
+    fetch_method: producthunt
+    enabled: true
+    priority: 1
+    update_interval: 3600
+    params:
+      topic: "artificial-intelligence"
+      first: 30
+
+  # There's An AI For That 直连返回 Cloudflare 403 且 robots.txt 禁止抓取 /api/，默认启用 AIxploria 工具目录替代源
+  - source_id: aixploria_ai_tools
+    source_name: AIxploria AI Tools (TAAFT substitute)
+    category: products
+    subcategory: tools
+    fetch_method: rss
+    enabled: true
+    priority: 2
+    update_interval: 3600
+    feed_url: "https://www.aixploria.com/en/feed/"
+    notes: "Verified working public RSS of AI tool directory; substitute for theresanaiforthat.com which blocks automated clients (403 Cloudflare)."
+
+  - source_id: theres_an_ai_for_that
+    source_name: There's An AI For That (直连受限)
+    category: products
+    subcategory: tools
+    fetch_method: rss
+    enabled: false
+    priority: 3
+    update_interval: 3600
+    feed_url: "https://theresanaiforthat.com/feed/"
+    notes: "Disabled by default: returns 403 Cloudflare challenge and robots.txt disallows /api/. Enable only if accessed via an officially provided API/feed."
+
+  # ===== 技术社区 =====
+  - source_id: hacker_news_ai
+    source_name: Hacker News AI (Firebase)
+    category: community
+    subcategory: discussions
+    fetch_method: hackernews
+    enabled: true
+    priority: 1
+    update_interval: 1800
+    params:
+      api: "firebase"
+      story_type: "topstories"
+      scan_limit: 200
+      max_items: 50
+
+  - source_id: hacker_news_search
+    source_name: Hacker News Search (Algolia)
+    category: community
+    subcategory: discussions
+    fetch_method: hackernews
+    enabled: true
+    priority: 2
+    update_interval: 1800
+    params:
+      api: "algolia"
+      query: "AI OR LLM OR agent"
+      max_items: 50
+
+  # Reddit 当前出口 IP 被官方 network policy 拦截（403/429），默认启用 Lobsters 同主题社区源；Reddit 源保留配置可随时开启
+  - source_id: lobsters_ai
+    source_name: Lobsters AI (Reddit substitute)
+    category: community
+    subcategory: discussions
+    fetch_method: rss
+    enabled: true
+    priority: 2
+    update_interval: 1800
+    feed_url: "https://lobste.rs/t/ai.rss"
+    notes: "Working AI community feed used while Reddit blocks this egress IP."
+
+  - source_id: lobsters_ml
+    source_name: Lobsters ML (Reddit substitute)
+    category: community
+    subcategory: discussions
+    fetch_method: rss
+    enabled: true
+    priority: 2
+    update_interval: 1800
+    feed_url: "https://lobste.rs/t/ml.rss"
+    notes: "Working ML community feed used while Reddit blocks this egress IP."
+
+  - source_id: reddit_machinelearning
+    source_name: Reddit Machine Learning
+    category: community
+    subcategory: discussions
+    fetch_method: reddit
+    enabled: false
+    priority: 2
+    update_interval: 1800
+    feed_url: "https://www.reddit.com/r/MachineLearning/hot.rss"
+    params:
+      subreddit: "MachineLearning"
+      sort: "hot"
+      limit: 25
+    notes: "Blocked from current IP by Reddit network policy (403/429). Set REDDIT_CLIENT_ID/SECRET/USER_AGENT and run from an allowed network, then enable."
+
+  - source_id: reddit_localllama
+    source_name: Reddit LocalLLaMA
+    category: community
+    subcategory: discussions
+    fetch_method: reddit
+    enabled: false
+    priority: 2
+    update_interval: 1800
+    feed_url: "https://www.reddit.com/r/LocalLLaMA/hot.rss"
+    params:
+      subreddit: "LocalLLaMA"
+      sort: "hot"
+      limit: 25
+    notes: "Blocked from current IP by Reddit network policy (403/429). Set REDDIT_CLIENT_ID/SECRET/USER_AGENT and run from an allowed network, then enable."
+
+  # ===== 技术资讯 =====
+  - source_id: genai_brief_aggregate
+    source_name: GenAI Brief Aggregate
+    category: news
+    subcategory: ai_industry
+    fetch_method: rss
+    enabled: true
+    priority: 1
+    update_interval: 1800
+    feed_url: "https://www.genaibrief.com/ai-news/rss.xml"
+    notes: "Aggregate feed verified working. Individual OPML feeds are also provided in config/sources.opml.yaml."
+
+  - source_id: techcrunch_ai
+    source_name: TechCrunch AI
+    category: news
+    subcategory: ai_industry
+    fetch_method: rss
+    enabled: true
+    priority: 1
+    update_interval: 1800
+    feed_url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+
+  - source_id: the_verge_ai
+    source_name: The Verge AI
+    category: news
+    subcategory: ai_industry
+    fetch_method: rss
+    enabled: true
+    priority: 2
+    update_interval: 1800
+    feed_url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+
+  - source_id: marktechpost
+    source_name: MarkTechPost
+    category: news
+    subcategory: ai_industry
+    fetch_method: rss
+    enabled: true
+    priority: 1
+    update_interval: 1800
+    feed_url: "https://www.marktechpost.com/feed/"
+    params:
+      limit: 30
+
+  - source_id: the_decoder
+    source_name: The Decoder
+    category: news
+    subcategory: ai_industry
+    fetch_method: rss
+    enabled: true
+    priority: 1
+    update_interval: 1800
+    feed_url: "https://the-decoder.com/feed/"
